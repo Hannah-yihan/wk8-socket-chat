@@ -1,0 +1,26 @@
+{
+  "name": "wk8-socket-chat",
+  "version": "1.0.0",
+  "description": "WK8 homework - Realtime chat app built with Node, Express and Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "socket.io",
+    "express",
+    "chat",
+    "realtime",
+    "nyu-itp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
