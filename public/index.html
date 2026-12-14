@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WK8 · Realtime Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WK8</div>
+        <div>
+          <h1>Realtime Chat</h1>
+          <p>Node · Express · Socket.io</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Online now</span>
+          <span class="badge" id="onlineCount">0</span>
+        </div>
+        <ul class="user-list" id="userList"></ul>
+      </div>
+
+      <div class="panel tips">
+        <div class="panel-head"><span>How to test</span></div>
+        <ol>
+          <li>Open this page in a second tab.</li>
+          <li>Join with a different name.</li>
+          <li>Type in either tab — both update instantly.</li>
+        </ol>
+      </div>
+
+      <div class="status" id="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Connecting…</span>
+      </div>
+    </aside>
+
+    <!-- ============ Chat ============ -->
+    <main class="chat">
+      <header class="chat-head">
+        <div>
+          <h2># general</h2>
+          <p id="roomSubtitle">Everyone in this room sees your messages live</p>
+        </div>
+        <button class="ghost-btn" id="clearBtn" type="button" title="Clear my view">Clear view</button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="typing" id="typingHint"></div>
+
+      <form class="composer" id="form" autocomplete="off">
+        <input
+          id="input"
+          type="text"
+          maxlength="500"
+          placeholder="Type a message…"
+          disabled
+          aria-label="Message"
+        />
+        <button id="sendBtn" type="submit" disabled>
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M3 11.5 20.5 3 12.5 21l-2.2-7.3L3 11.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- ============ Join modal ============ -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="brand-logo large">WK8</div>
+      <h3>Join the chat</h3>
+      <p>Pick a display name. Open a second tab and join with another name to see realtime sync.</p>
+      <form id="joinForm" autocomplete="off">
+        <input id="nameInput" type="text" maxlength="24" placeholder="Your name" aria-label="Your name" />
+        <button type="submit">Enter chat</button>
+      </form>
+      <p class="modal-error" id="joinError"></p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
